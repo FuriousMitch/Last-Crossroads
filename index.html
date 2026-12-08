@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Last Crossroads</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23143c22'/%3E%3Crect x='2' y='6' width='12' height='4' fill='%235e5c66'/%3E%3Crect x='6' y='2' width='4' height='12' fill='%235e5c66'/%3E%3Crect x='7' y='7' width='2' height='2' fill='%23f0c14a'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="hud" class="hidden">
+    <div class="hud-group">
+      <div class="label">Health</div>
+      <div class="bar" aria-hidden="true"><div id="hp-fill"></div></div>
+      <div id="hp-text">100</div>
+    </div>
+    <div class="hud-group center">
+      <div class="label">Wave</div>
+      <div id="wave-text">1</div>
+      <div id="boss-wrap" class="hidden">
+        <div class="label" id="boss-name">Boss</div>
+        <div class="bar boss"><div id="boss-fill"></div></div>
+      </div>
+    </div>
+    <div class="hud-group" style="text-align:right">
+      <div class="label">Points <span id="mute-flag" class="hidden">Muted</span></div>
+      <div id="points-text">0</div>
+      <div class="sub" id="score-text">Score 0</div>
+    </div>
+    <div class="hud-group" style="text-align:right">
+      <div class="label">Zombies left</div>
+      <div id="left-text">0</div>
+      <div class="sub" id="ammo-text">Pistol</div>
+    </div>
+  </header>
+  <p id="hintline" class="hidden">WASD or arrows move · mouse aims · click or hold shoots · R reload · 1–6 or scroll changes weapon · Esc pause · M mute</p>
+  <main id="viewport">
+    <canvas id="game" width="640" height="360"></canvas>
+  </main>
+  <footer id="hotbar" class="hidden"></footer>
+
+  <section id="screen-title" class="modal">
+    <div class="card narrow">
+      <h1>Last Crossroads</h1>
+      <p class="subtitle">A small town. A long night. Hold the intersection.</p>
+      <div class="records">
+        <div class="record"><span class="label">Best wave</span><b id="best-wave">—</b></div>
+        <div class="record"><span class="label">Best score</span><b id="best-score">—</b></div>
+      </div>
+      <div class="controls">
+        <div><kbd>WASD</kbd> or <kbd>arrows</kbd> move</div>
+        <div>Mouse aims</div>
+        <div><kbd>Click</kbd> or <kbd>Space</kbd> shoot</div>
+        <div><kbd>R</kbd> reload</div>
+        <div><kbd>1</kbd>–<kbd>6</kbd> or scroll weapons</div>
+        <div><kbd>Esc</kbd> pause · <kbd>M</kbd> mute</div>
+      </div>
+      <p class="hint">A gamepad works too: left stick moves, right stick aims, right trigger shoots, the right bumper reloads, the left bumper cycles all six weapons, and Start pauses.</p>
+      <button type="button" class="go" id="btn-start">Start the night</button>
+      <div class="row">
+        <button type="button" id="btn-mute">Mute</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="screen-shop" class="modal hidden"></section>
+
+  <section id="screen-pause" class="modal hidden">
+    <div class="card narrow">
+      <h2>Paused</h2>
+      <p>The town holds its breath.</p>
+      <div class="controls">
+        <div><kbd>WASD</kbd> or arrows move</div>
+        <div>Mouse aims, click shoots</div>
+        <div><kbd>R</kbd> reload · <kbd>1</kbd>–<kbd>6</kbd> weapons</div>
+        <div><kbd>Esc</kbd> resume · <kbd>M</kbd> mute</div>
+      </div>
+      <button type="button" class="go" id="btn-resume">Resume</button>
+      <div class="row">
+        <button type="button" id="btn-pause-mute">Mute</button>
+        <button type="button" id="btn-quit">Quit to title</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="screen-over" class="modal hidden">
+    <div class="card narrow">
+      <h2>The night wins</h2>
+      <p id="over-msg">You held the crossroads.</p>
+      <div class="records">
+        <div class="record"><span class="label">Wave reached</span><b id="over-wave">1</b></div>
+        <div class="record"><span class="label">Score</span><b id="over-score">0</b></div>
+      </div>
+      <p>Zombies stopped: <b id="over-kills">0</b></p>
+      <div class="records">
+        <div class="record"><span class="label">Best wave</span><b id="over-best-wave">1</b></div>
+        <div class="record"><span class="label">Best score</span><b id="over-best-score">0</b></div>
+      </div>
+      <p id="over-note" class="note-good">Your best is saved on this computer.</p>
+      <button type="button" class="go" id="btn-retry">Try again</button>
+      <div class="row">
+        <button type="button" id="btn-title">Title screen</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="banner" class="hidden">
+    <h2 id="banner-title">Wave 1</h2>
+    <p id="banner-sub"></p>
+  </div>
+  <div id="tip" class="hidden"></div>
+  <div id="debug-panel" class="hidden"></div>
+
+  <script src="js/audio.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
